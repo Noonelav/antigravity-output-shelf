@@ -1,0 +1,18 @@
+{
+  "name": "output-shelf",
+  "displayName": "交付物",
+  "version": "2.0.0",
+  "description": "按当前对话自动归档 AI 生成的各类交付文档，以 Antigravity 官方 Sidecar 面板内嵌于「概览 → 插件 → 交付物」，支持一键复制真实文件（⌘V 发微信/飞书）、预览、访达定位与按需呼出原生拖放浮窗。",
+  "author": {
+    "name": "Noonelav",
+    "url": "https://github.com/Noonelav"
+  },
+  "homepage": "https://github.com/Noonelav/antigravity-output-shelf",
+  "repository": "https://github.com/Noonelav/antigravity-output-shelf",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开当前对话的交付物面板",
+    "把这份调研整理成 Word 文档并归档到交付物",
+    "打开原生拖放浮窗把刚才的报告拖给其他应用"
+  ]
+}

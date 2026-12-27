@@ -1,0 +1,390 @@
+/*
+ * Output Shelf — Native Antigravity Sidecar UI
+ * Mirrors the exact monochrome palette, spacing, badge pills, and iconography
+ * of Antigravity's Overview / Artifacts card using host-synced CSS tokens.
+ */
+:root {
+  color-scheme: light;
+  --os-bg: var(--background, #f7f7f8);
+  --os-card: var(--card, #ffffff);
+  --os-fg: var(--foreground, #1d1f21);
+  --os-fg-muted: var(--muted-foreground, #6b7280);
+  --os-fg-faint: var(--placeholder, #9ca3af);
+  --os-border: var(--border, rgba(0, 0, 0, 0.08));
+  --os-card-border: var(--card-border, rgba(0, 0, 0, 0.09));
+  --os-hover: color-mix(in srgb, var(--os-fg) 5.5%, transparent);
+  --os-active: color-mix(in srgb, var(--os-fg) 9%, transparent);
+  --os-badge-bg: color-mix(in srgb, var(--os-fg) 9%, transparent);
+  --os-success: #4ade80;
+  --os-danger: #f87171;
+  --os-font: var(--font-family, "Google Sans Flex", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --os-hover: color-mix(in srgb, var(--os-fg) 6%, transparent);
+  --os-active: color-mix(in srgb, var(--os-fg) 10%, transparent);
+  --os-badge-bg: color-mix(in srgb, var(--os-fg) 11%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--os-bg);
+  color: var(--os-fg);
+  font-family: var(--os-font);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--os-fg) 18%, transparent) transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px 12px;
+  gap: 8px;
+}
+
+/* Header: exact Overview section feel */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--os-border);
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: var(--os-fg-muted);
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.tab-btn:hover {
+  background: var(--os-hover);
+  color: var(--os-fg);
+}
+
+.tab-btn.is-active {
+  background: var(--os-active);
+  color: var(--os-fg);
+}
+
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  background: var(--os-badge-bg);
+  color: var(--os-fg-muted);
+}
+
+.tab-btn.is-active .count-badge {
+  color: var(--os-fg);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--os-fg-muted);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--os-hover);
+  color: var(--os-fg);
+}
+
+.icon-btn.is-on {
+  background: var(--os-active);
+  color: var(--os-fg);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.icon-btn .dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--os-success);
+}
+
+/* Collapsible quiet settings box */
+.settings-box {
+  border: 1px solid var(--os-border);
+  background: var(--os-card);
+  border-radius: 9px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--os-fg-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.setting-footer {
+  padding-top: 6px;
+  border-top: 1px solid var(--os-border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.text-btn {
+  border: 1px solid var(--os-border);
+  background: transparent;
+  color: var(--os-fg-muted);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11.5px;
+}
+
+.text-btn:hover {
+  background: var(--os-hover);
+  color: var(--os-fg);
+}
+
+.text-btn.is-danger {
+  color: var(--os-danger);
+  border-color: color-mix(in srgb, var(--os-danger) 45%, transparent);
+}
+
+/* Toast */
+.toast {
+  font-size: 11.5px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--os-active);
+  color: var(--os-fg);
+}
+
+.toast.is-error {
+  color: var(--os-danger);
+}
+
+/* Main list */
+.list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 6px 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--os-fg-muted);
+}
+
+.group-header:first-child {
+  padding-top: 2px;
+}
+
+.group-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.group-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.group-jump {
+  border: none;
+  background: transparent;
+  color: var(--os-fg-faint);
+  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 5px;
+}
+
+.group-jump:hover {
+  background: var(--os-hover);
+  color: var(--os-fg);
+}
+
+/* Deliverable Row — mirrors Overview's "产物文档" row */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  transition: background 0.12s ease;
+}
+
+.row:hover {
+  background: var(--os-hover);
+}
+
+.row.is-missing {
+  opacity: 0.5;
+}
+
+.doc-icon {
+  flex: none;
+  color: var(--os-fg-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-name {
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--os-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-meta {
+  font-size: 11px;
+  color: var(--os-fg-muted);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-meta.is-copied {
+  color: var(--os-success);
+}
+
+.row-meta.is-missing-txt {
+  color: var(--os-danger);
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+  flex-shrink: 0;
+}
+
+.row:hover .row-actions,
+.row:focus-within .row-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.act-btn {
+  border: none;
+  background: transparent;
+  color: var(--os-fg-muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.act-btn:hover:not(:disabled) {
+  background: var(--os-active);
+  color: var(--os-fg);
+}
+
+.act-btn.danger:hover:not(:disabled) {
+  color: var(--os-danger);
+}
+
+.act-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.empty {
+  padding: 32px 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--os-fg-muted);
+}
+
+.svg-icon {
+  display: block;
+  flex: none;
+}

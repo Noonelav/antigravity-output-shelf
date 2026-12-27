@@ -1,0 +1,23 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "交付物",
+  "description": "按当前对话自动归档和展示 AI 生成的交付文档，支持一键复制文件（⌘V 直接粘贴到微信/飞书/访达）、预览、在访达定位及按需唤起原生拖放浮窗。",
+  "has_web_ui": true,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  },
+  "ui_config": {
+    "display_name": "交付物",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "交付物"
+      }
+    ]
+  }
+}

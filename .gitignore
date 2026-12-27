@@ -1,0 +1,14 @@
+# Compiled local macOS binary (built on install via install.sh)
+bin/OutputShelfTray
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Local runtime/test artifacts
+node_modules/
+data/
+manifest.json
+tray.pid
